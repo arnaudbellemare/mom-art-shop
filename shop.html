@@ -81,12 +81,19 @@
   }
   nav a:hover, nav a.active { color: var(--accent); }
   .cart-pill {
-    background: var(--ink); color: #fff; border: none; cursor: pointer;
-    border-radius: 999px; padding: 13px 26px;
-    font-family: 'Archivo', sans-serif; font-size: 15px;
-    display: flex; align-items: center; gap: 12px;
+    min-height: 44px; padding: 4px 6px 4px 18px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    background: var(--ink); color: #fff; border: 1px solid var(--ink);
+    border-radius: 999px; cursor: pointer; white-space: nowrap;
+    font: 600 14px/1 'Archivo', sans-serif;
   }
-  .cart-pill span { opacity: .85; }
+  .cart-pill span {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: inline-grid; place-items: center;
+    background: rgba(255,255,255,.14); color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .cart-pill:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
   /* ---------- HERO ---------- */
   .hero { text-align: center; padding: 40px 20px 10px; }
@@ -127,7 +134,8 @@
   @media (max-width: 640px)  {
     header { padding: 14px 16px; }
     .wordmark { font-size: 16px; }
-    .cart-pill { padding: 11px 15px; font-size: 13px; }
+    .cart-pill { min-height: 42px; padding-left: 15px; font-size: 13px; }
+    .cart-pill span { width: 28px; height: 28px; }
     .grid { grid-template-columns: 1fr; }
     .hero h1 { font-size: 96px; }
     nav { display: none; }
