@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robel — Artist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #111; --muted: #555; --wall: #f4f2ee; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Archivo', sans-serif; background: #fff; color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- HEADER ---------- */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 44px clamp(24px, 6vw, 90px) 20px;
+  }
+  .wordmark {
+    font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: .01em;
+  }
+  .burger {
+    background: none; border: none; cursor: pointer; padding: 14px 6px;
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .burger span { display: block; width: 62px; height: 2px; background: var(--ink); }
+
+  /* ---------- MENU ---------- */
+  .menu {
+    position: fixed; inset: 0; background: rgba(255,255,255,0.97); z-index: 40;
+    display: none; flex-direction: column; align-items: flex-end;
+    padding: 130px clamp(24px, 6vw, 90px);
+    gap: 26px;
+  }
+  .menu.open { display: flex; }
+  .menu a { font-size: clamp(30px, 5vw, 54px); font-weight: 700; }
+  .menu a:hover { color: #b65f3a; }
+  .menu .close {
+    position: absolute; top: 44px; right: clamp(24px, 6vw, 90px);
+    background: none; border: none; font-size: 30px; cursor: pointer;
+  }
+
+  /* ---------- WORKS GRID ---------- */
+  .works {
+    display: grid; grid-template-columns: 1fr 1fr;
+    column-gap: clamp(40px, 9vw, 150px); row-gap: clamp(80px, 10vw, 140px);
+    padding: clamp(60px, 9vw, 130px) clamp(24px, 6vw, 90px) 140px;
+    max-width: 1500px; margin: 0 auto;
+  }
+  @media (max-width: 700px) { .works { grid-template-columns: 1fr; } }
+  .work { display: block; }
+  .work .wall { margin-bottom: 34px; overflow: hidden; }
+  .work .wall img {
+    width: 100%; height: auto; display: block;
+    transition: transform .35s ease;
+  }
+  .work:hover .wall img { transform: scale(1.02); }
+  .work h2 { font-size: clamp(20px, 2.2vw, 27px); font-weight: 700; letter-spacing: .01em; }
+  .work .meta { color: var(--muted); font-size: clamp(15px, 1.6vw, 18px); margin-top: 10px; }
+  .work .meta .sold { color: #b65f3a; font-weight: 500; }
+  .work .more {
+    display: inline-block; margin-top: 20px; font-size: 16px; color: var(--ink);
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 60px clamp(24px, 6vw, 90px) 50px;
+    border-top: 1px solid #eee; display: flex; flex-wrap: wrap; gap: 24px;
+    justify-content: space-between; color: var(--muted); font-size: 15px;
+  }
+  footer a { text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="index.html">ROBEL</a>
+  <button class="burger" onclick="document.getElementById('menu').classList.add('open')" aria-label="Menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<nav class="menu" id="menu">
+  <button class="close" onclick="this.parentElement.classList.remove('open')" aria-label="Close">✕</button>
+  <a href="index.html">Work</a>
+  <a href="shop.html">Shop</a>
+  <a href="mailto:hello@example.com">Contact</a>
+</nav>
+
+<main class="works" id="works"><!-- injected --></main>
+
+<footer>
+  <div>© 2026 Robel — all works are original, one of a kind.</div>
+  <div><a href="shop.html">Shop available works</a> · <a href="mailto:hello@example.com">hello@example.com</a></div>
+</footer>
+
+<script src="artworks.js"></script>
+<script>
+/* Front page: every artwork, Monfrini-style — bold title, then
+   "medium, size" line. Clicking opens the piece in the shop. */
+document.getElementById("works").innerHTML = ARTWORKS.map((a, i) => `
+  <a class="work" href="shop.html?open=${a.id}">
+    <div class="wall"><img src="${a.image}" alt="${a.title}" loading="${i < 2 ? "eager" : "lazy"}"></div>
+    <h2>N°${String(a.id).padStart(2, "0")} — ${a.title}</h2>
+    <div class="meta">${a.medium}, ${a.w} × ${a.h} cm${a.sold ? ' — <span class="sold">sold</span>' : ""}</div>
+    <span class="more">${a.sold ? "view" : "view & see it in your home"}</span>
+  </a>`).join("");
+</script>
+</body>
+</html>
