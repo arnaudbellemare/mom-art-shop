@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://robel-art.com/sitemap.xml
+Sitemap: https://www.robel-art.com/sitemap.xml
