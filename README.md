@@ -27,7 +27,7 @@ All artworks live in the `ARTWORKS` array near the top of the `<script>` in `ind
 2. Drop the files in `images/` (cropped ones in `images/room/`).
 3. Set `w` / `h` to the real canvas size **in centimetres** — the room preview uses them for true-to-scale display. Keep the w:h ratio close to the photo's ratio so nothing distorts.
 4. Set `sold: true` to mark a painting as sold (visible but not buyable).
-5. Replace `hello@example.com` (appears twice) with the real contact email.
+5. Commission and purchase enquiries are sent to `info@gestionvelora.com`.
 
 ## Room photos
 The room previews use real interior photos in `rooms/` (Unsplash license). `ROOM_GROUPS` contains 4 room categories with 3 straight-on examples per category. Each example is calibrated with:

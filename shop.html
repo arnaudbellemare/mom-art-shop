@@ -1,9 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Robel — Original Paintings for Sale</title>
+<title>Original Paintings | ROBEL, Montréal South Shore</title>
+<meta name="description" content="Shop original paintings by ROBEL, the artist name of Roxanne Bélanger on Montréal’s South Shore. View art to scale or enquire about a commission.">
+<link rel="canonical" href="https://mom-art-shop.vercel.app/shop.html">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROBEL">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="Original Paintings by ROBEL">
+<meta property="og:description" content="Available original art and selected painting commissions by ROBEL from Montréal’s South Shore.">
+<meta property="og:url" content="https://mom-art-shop.vercel.app/shop.html">
+<meta property="og:image" content="https://mom-art-shop.vercel.app/og-image.png">
+<meta property="og:image:alt" content="ROBEL, visual artist on Montréal’s South Shore">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Original Paintings by ROBEL">
+<meta name="twitter:description" content="Available original art and selected commissions from Montréal’s South Shore.">
+<meta name="twitter:image" content="https://mom-art-shop.vercel.app/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Original Paintings by ROBEL",
+  "description": "Available original paintings and selected commissioned paintings by ROBEL, the artist name of Roxanne Bélanger.",
+  "url": "https://mom-art-shop.vercel.app/shop.html",
+  "about": {
+    "@type": "Person",
+    "name": "Roxanne Bélanger",
+    "alternateName": "ROBEL",
+    "jobTitle": "Visual Artist",
+    "email": "mailto:info@gestionvelora.com",
+    "homeLocation": {
+      "@type": "Place",
+      "name": "South Shore (Rive-Sud) of Montréal, Québec, Canada"
+    }
+  }
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -88,7 +124,14 @@
     max-width: 1500px; margin: 0 auto;
   }
   @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 640px)  { .grid { grid-template-columns: 1fr; } .hero h1 { font-size: 96px; } nav { display: none; } }
+  @media (max-width: 640px)  {
+    header { padding: 14px 16px; }
+    .wordmark { font-size: 16px; }
+    .cart-pill { padding: 11px 15px; font-size: 13px; }
+    .grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 96px; }
+    nav { display: none; }
+  }
   .card { cursor: pointer; }
   .card .frame-box {
     background: var(--card-bg); border-radius: 4px;
@@ -121,6 +164,15 @@
   footer a:hover { color: var(--accent); }
   .newsletter { max-width: 420px; }
   .newsletter p { font-family: 'Anton', sans-serif; font-size: 26px; text-transform: uppercase; line-height: 1.25; }
+  .newsletter .about-copy {
+    margin-top: 14px; color: var(--muted); font-size: 14.5px;
+    line-height: 1.65; max-width: 54ch;
+  }
+  .newsletter .about-copy a {
+    display: inline; color: var(--ink); text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  footer address { font-style: normal; color: var(--muted); font-size: 14px; line-height: 1.65; }
   .copyright { width: 100%; margin-top: 50px; color: #aaa; font-size: 13px; }
 
   /* ---------- MODAL (PRODUCT DETAIL + ROOM VIEWER) ---------- */
@@ -305,7 +357,7 @@
 
 <section class="hero" id="shop">
   <h1 class="display">SHOP</h1>
-  <p>Original paintings, made by hand in the studio. Each piece is one of a kind.</p>
+  <p>Original paintings by ROBEL, created on Montréal’s South Shore. Selected commissions are available.</p>
 </section>
 
 <div class="filters" id="filters">
@@ -317,26 +369,25 @@
 
 <footer id="contact">
   <div class="newsletter" id="about">
-    <p>Want to be the first to see new paintings fresh off the easel?</p>
+    <p>Years at the easel. One-of-a-kind paintings.</p>
+    <div class="about-copy">ROBEL is the artist name of Roxanne Bélanger, a painter based on the South Shore (Rive-Sud) of Montréal. Alongside her available original works, she accepts selected painting commissions. <a href="mailto:info@gestionvelora.com?subject=Painting%20commission%20enquiry">Discuss a commission.</a></div>
   </div>
   <div>
     <h4>Menu</h4>
-    <a href="#shop">Shop</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a href="index.html">Work</a>
+    <a href="#shop">Available paintings</a>
+    <a href="#about">About ROBEL</a>
   </div>
   <div>
-    <h4>Help</h4>
-    <a href="mailto:hello@example.com">hello@example.com</a>
-    <a href="#">Shipping &amp; returns</a>
-    <a href="#">FAQ</a>
+    <h4>Contact &amp; commissions</h4>
+    <a href="mailto:info@gestionvelora.com">info@gestionvelora.com</a>
+    <a href="mailto:info@gestionvelora.com?subject=Painting%20commission%20enquiry">Commission a painting</a>
   </div>
   <div>
-    <h4>Social</h4>
-    <a href="#">Instagram</a>
-    <a href="#">Facebook</a>
+    <h4>Studio</h4>
+    <address>South Shore / Rive-Sud of Montréal<br>Québec, Canada</address>
   </div>
-  <div class="copyright">© 2026 Robel. All paintings are original works — all rights reserved.</div>
+  <div class="copyright">© 2026 ROBEL. All paintings are original works — all rights reserved.</div>
 </footer>
 
 <!-- ======== PRODUCT MODAL ======== -->
@@ -373,7 +424,7 @@
 <div class="cart-drawer" id="cart-drawer">
   <h2>Your cart</h2>
   <div class="cart-items" id="cart-items"><div class="cart-empty">Your cart is empty.</div></div>
-  <div class="cart-total"><span>Total</span><b id="cart-total">€ 0,00</b></div>
+  <div class="cart-total"><span>Total</span><b id="cart-total">CAD $0.00</b></div>
   <button class="btn-primary" onclick="checkout()">Enquire / Checkout</button>
   <button class="btn-secondary" onclick="toggleCart(false)">Close</button>
 </div>
@@ -392,7 +443,10 @@
    ===================================================================== */
 /* ARTWORKS is loaded from artworks.js — edit that file to add paintings. */
 
-const EURO = n => "€ " + n.toFixed(2).replace(".", ",") + " EUR";
+const CAD = n => "CAD $" + Number(n).toLocaleString("en-CA", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 
 /* ---------- Placeholder painting generator (SVG) ---------- */
 function seededRand(seed) { let s = seed * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
@@ -497,7 +551,7 @@ function renderGrid() {
     card.innerHTML = `
       <div class="frame-box"><div class="art">${artSVG(a)}</div></div>
       <h3>${a.title}</h3>
-      <div class="price">${EURO(a.price)}</div>
+      <div class="price">${CAD(a.price)}</div>
       <div class="dims">${a.w} × ${a.h} cm</div>`;
     card.onclick = () => openModal(a.id);
     grid.appendChild(card);
@@ -636,7 +690,7 @@ function openModal(id) {
   currentRoom = 0;
   document.getElementById("modal-art").innerHTML = artSVG(currentArtwork);
   document.getElementById("modal-title").textContent = currentArtwork.title;
-  document.getElementById("modal-price").textContent = EURO(currentArtwork.price);
+  document.getElementById("modal-price").textContent = CAD(currentArtwork.price);
   document.getElementById("modal-dims").textContent = `${currentArtwork.w} × ${currentArtwork.h} cm`;
   document.getElementById("modal-desc").textContent = currentArtwork.desc;
   const btn = document.getElementById("modal-add");
@@ -683,12 +737,12 @@ function renderCart() {
     box.innerHTML = cart.map(a => `
       <div class="cart-item">
         <div class="thumb">${artSVG(a)}</div>
-        <div class="meta"><b>${a.title}</b><div>${EURO(a.price)} · ${a.w} × ${a.h} cm</div></div>
+        <div class="meta"><b>${a.title}</b><div>${CAD(a.price)} · ${a.w} × ${a.h} cm</div></div>
         <button class="remove" onclick="removeFromCart(${a.id})">✕</button>
       </div>`).join("");
   }
   document.getElementById("cart-total").textContent =
-    "€ " + cart.reduce((s, a) => s + a.price, 0).toFixed(2).replace(".", ",");
+    CAD(cart.reduce((s, a) => s + a.price, 0));
 }
 
 function toggleCart(open) {
@@ -699,9 +753,9 @@ function checkout() {
   if (!cart.length) return;
   const body = encodeURIComponent(
     "Hello! I would like to purchase:\n\n" +
-    cart.map(a => `• ${a.title} — ${EURO(a.price)} (${a.w} × ${a.h} cm)`).join("\n") +
-    "\n\nTotal: € " + cart.reduce((s, a) => s + a.price, 0).toFixed(2).replace(".", ","));
-  window.location.href = `mailto:hello@example.com?subject=Painting enquiry&body=${body}`;
+    cart.map(a => `• ${a.title} — ${CAD(a.price)} (${a.w} × ${a.h} cm)`).join("\n") +
+    "\n\nTotal: " + CAD(cart.reduce((s, a) => s + a.price, 0)));
+  window.location.href = `mailto:info@gestionvelora.com?subject=Painting enquiry&body=${body}`;
 }
 
 /* ---------- init ---------- */

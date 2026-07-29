@@ -5,7 +5,7 @@
 
    For each artwork:
      title   — display name
-     price   — in euros
+     price   — in Canadian dollars (CAD)
      w / h   — real canvas size in CENTIMETRES (drives the true-to-scale
                room preview). Keep w:h close to the photo's proportions.
      medium  — shown on the front page ("oil on canvas", "acrylic", ...)

@@ -1,9 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Robel — Artist</title>
+<title>ROBEL | Artist on Montréal’s South Shore</title>
+<meta name="description" content="Discover ROBEL, the artist name of Roxanne Bélanger, a painter based on Montréal’s South Shore. Original works and selected painting commissions.">
+<link rel="canonical" href="https://mom-art-shop.vercel.app/">
+<meta name="theme-color" content="#f4f2ee">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROBEL">
+<meta property="og:locale" content="en_CA">
+<meta property="og:title" content="ROBEL | Visual Artist">
+<meta property="og:description" content="Original paintings and selected commissions by ROBEL, the artist name of Roxanne Bélanger.">
+<meta property="og:url" content="https://mom-art-shop.vercel.app/">
+<meta property="og:image" content="https://mom-art-shop.vercel.app/og-image.png">
+<meta property="og:image:alt" content="ROBEL, visual artist on Montréal’s South Shore">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ROBEL | Visual Artist">
+<meta name="twitter:description" content="Original paintings and selected commissions from Montréal’s South Shore.">
+<meta name="twitter:image" content="https://mom-art-shop.vercel.app/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Roxanne Bélanger",
+  "alternateName": "ROBEL",
+  "jobTitle": "Visual Artist",
+  "description": "Roxanne Bélanger is a visual artist based on the South Shore (Rive-Sud) of Montréal, Québec. She creates original paintings and accepts selected painting commissions.",
+  "url": "https://mom-art-shop.vercel.app/",
+  "email": "mailto:info@gestionvelora.com",
+  "homeLocation": {
+    "@type": "Place",
+    "name": "South Shore (Rive-Sud) of Montréal, Québec, Canada"
+  },
+  "knowsAbout": ["Original painting", "Contemporary art", "Commissioned paintings"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -22,7 +55,7 @@
     padding: 44px clamp(24px, 6vw, 90px) 20px;
   }
   .wordmark {
-    font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: .01em;
+    font-size: clamp(22px, 2.8vw, 36px); font-weight: 700; letter-spacing: .01em;
   }
   .burger {
     background: none; border: none; cursor: pointer; padding: 14px 6px;
@@ -45,11 +78,33 @@
     background: none; border: none; font-size: 30px; cursor: pointer;
   }
 
+  /* ---------- ARTIST INTRO ---------- */
+  .artist-intro {
+    max-width: 1120px; margin: 0 auto;
+    padding: clamp(72px, 10vw, 132px) clamp(24px, 6vw, 90px) 20px;
+  }
+  .artist-intro .eyebrow {
+    color: var(--muted); font-size: 13px; font-weight: 500;
+    letter-spacing: .12em; text-transform: uppercase; margin-bottom: 18px;
+  }
+  .artist-intro h1 {
+    max-width: 900px; font-size: clamp(50px, 8.5vw, 112px);
+    line-height: .96; letter-spacing: -.045em; text-wrap: balance;
+  }
+  .artist-intro .intro-copy {
+    max-width: 680px; margin-top: 28px; color: var(--muted);
+    font-size: clamp(17px, 1.8vw, 21px); line-height: 1.6; text-wrap: pretty;
+  }
+  .artist-intro .commission-link {
+    display: inline-block; margin-top: 26px; font-weight: 500;
+    text-decoration: underline; text-underline-offset: 5px;
+  }
+
   /* ---------- WORKS GRID ---------- */
   .works {
     display: grid; grid-template-columns: 1fr 1fr;
     column-gap: clamp(40px, 9vw, 150px); row-gap: clamp(80px, 10vw, 140px);
-    padding: clamp(60px, 9vw, 130px) clamp(24px, 6vw, 90px) 140px;
+    padding: clamp(60px, 7vw, 100px) clamp(24px, 6vw, 90px) 140px;
     max-width: 1500px; margin: 0 auto;
   }
   @media (max-width: 700px) { .works { grid-template-columns: 1fr; } }
@@ -90,14 +145,21 @@
   <button class="close" onclick="this.parentElement.classList.remove('open')" aria-label="Close">✕</button>
   <a href="index.html">Work</a>
   <a href="shop.html">Shop</a>
-  <a href="mailto:hello@example.com">Contact</a>
+  <a href="mailto:info@gestionvelora.com">Contact</a>
 </nav>
+
+<section class="artist-intro" aria-labelledby="artist-title">
+  <p class="eyebrow">Visual artist · South Shore / Rive-Sud of Montréal</p>
+  <h1 id="artist-title">Original paintings by ROBEL</h1>
+  <p class="intro-copy">ROBEL is the artist name of Roxanne Bélanger, a painter who has been creating for years on Montréal’s South Shore (Rive-Sud). Her available works are original and one of a kind. She also accepts selected commissions for collectors seeking a painting made for a particular space or idea.</p>
+  <a class="commission-link" href="mailto:info@gestionvelora.com?subject=Painting%20commission%20enquiry">Discuss a commissioned painting</a>
+</section>
 
 <main class="works" id="works"><!-- injected --></main>
 
 <footer>
-  <div>© 2026 Robel — all works are original, one of a kind.</div>
-  <div><a href="shop.html">Shop available works</a> · <a href="mailto:hello@example.com">hello@example.com</a></div>
+  <div>© 2026 ROBEL — all works are original and one of a kind.</div>
+  <div><a href="shop.html">Shop available works</a> · <a href="mailto:info@gestionvelora.com">info@gestionvelora.com</a></div>
 </footer>
 
 <script src="artworks.js"></script>
