@@ -139,7 +139,7 @@
    "medium, size" line. Clicking opens the piece in the shop. */
 document.getElementById("works").innerHTML = ARTWORKS.map((a, i) => `
   <a class="work" href="shop.html?open=${a.id}">
-    <div class="wall"><img src="${a.image}" alt="${a.title}" loading="${i < 2 ? "eager" : "lazy"}"></div>
+    <div class="wall"><img src="${a.image}" alt="${a.title}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async" fetchpriority="${i < 2 ? "high" : "auto"}"></div>
     <h2>N°${String(a.id).padStart(2, "0")} — ${a.title}</h2>
     <div class="meta">${a.medium}, ${a.w} × ${a.h} cm${a.sold ? ' — <span class="sold">sold</span>' : ""}</div>
     <span class="more">${a.sold ? "view" : "view & see it in your home"}</span>

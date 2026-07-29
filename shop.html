@@ -262,6 +262,10 @@
     aspect-ratio: 3 / 2; position: relative;
     box-shadow: inset 0 0 0 1px rgba(20, 18, 15, .05);
   }
+  .room-loading {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    color: #68645f; background: #e8e5df; font-size: 13px;
+  }
   .room-photo {
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover;
@@ -459,8 +463,8 @@ const CAD = n => "CAD $" + Number(n).toLocaleString("en-CA", {
 /* ---------- Placeholder painting generator (SVG) ---------- */
 function seededRand(seed) { let s = seed * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
 
-function artSVG(a) {
-  if (a.image) return `<img src="${a.image}" alt="${a.title}">`;
+function artSVG(a, priority = false) {
+  if (a.image) return `<img src="${a.image}" alt="${a.title}" loading="${priority ? "eager" : "lazy"}" decoding="async" fetchpriority="${priority ? "high" : "auto"}">`;
   const W = a.w * 4, H = a.h * 4;
   const r = seededRand(a.id * 7 + 3);
   const [c1, c2, bg, ink] = a.palette || ["#c9b299", "#8a9b8e", "#f2f0ec", "#37342e"];
@@ -553,14 +557,18 @@ function setFilter(color, dotEl) {
 function renderGrid() {
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
-  ARTWORKS.filter(a => !activeFilter || dotColor(a) === activeFilter).forEach(a => {
+  ARTWORKS.filter(a => !activeFilter || dotColor(a) === activeFilter).forEach((a, index) => {
     const card = document.createElement("div");
     card.className = "card" + (a.sold ? " sold" : "");
     card.innerHTML = `
-      <div class="frame-box"><div class="art">${artSVG(a)}</div></div>
+      <div class="frame-box"><div class="art">${artSVG(a, index < 3)}</div></div>
       <h3>${a.title}</h3>
       <div class="price">${CAD(a.price)}</div>
       <div class="dims">${a.w} × ${a.h} cm</div>`;
+    card.addEventListener("pointerenter", () => {
+      preloadImage(ROOM_GROUPS[0].rooms[0].src);
+      if (a.room) preloadImage(a.room);
+    }, { once: true });
     card.onclick = () => openModal(a.id);
     grid.appendChild(card);
   });
@@ -587,33 +595,33 @@ const ROOM_GROUPS = [
   {
     name: "Living room",
     rooms: [
-      { name: "Green velvet", src: "rooms/living1.jpg", wallWidthCm: 360, cx: 50, bottomY: 31, posY: "50%" },
-      { name: "Minimal gray", src: "rooms/living-minimal-gray-wide.jpg", wallWidthCm: 500, cx: 53, bottomY: 58, posY: "50%" },
-      { name: "Warm corduroy", src: "rooms/living-warm-corduroy.jpg", wallWidthCm: 330, cx: 50, bottomY: 56, posY: "50%" },
+      { name: "Green velvet", src: "rooms/living1.webp", wallWidthCm: 360, cx: 50, bottomY: 31, posY: "50%" },
+      { name: "Minimal gray", src: "rooms/living-minimal-gray-wide.webp", wallWidthCm: 500, cx: 53, bottomY: 58, posY: "50%" },
+      { name: "Warm corduroy", src: "rooms/living-warm-corduroy.webp", wallWidthCm: 330, cx: 50, bottomY: 56, posY: "50%" },
     ],
   },
   {
     name: "Family room",
     rooms: [
-      { name: "Gallery wall", src: "rooms/family-gallery.jpg", wallWidthCm: 420, cx: 50, bottomY: 68, posY: "50%" },
-      { name: "Soft sectional", src: "rooms/family-sectional.jpg", wallWidthCm: 280, cx: 50, bottomY: 72, posY: "50%" },
-      { name: "Bright family", src: "rooms/family-bright.jpg", wallWidthCm: 380, cx: 52, bottomY: 35, posY: "50%" },
+      { name: "Gallery wall", src: "rooms/family-gallery.webp", wallWidthCm: 420, cx: 50, bottomY: 68, posY: "50%" },
+      { name: "Soft sectional", src: "rooms/family-sectional.webp", wallWidthCm: 280, cx: 50, bottomY: 72, posY: "50%" },
+      { name: "Bright family", src: "rooms/family-bright.webp", wallWidthCm: 380, cx: 52, bottomY: 35, posY: "50%" },
     ],
   },
   {
     name: "Bathroom",
     rooms: [
-      { name: "Clean white", src: "rooms/bathroom-white.jpg", wallWidthCm: 420, cx: 37, bottomY: 50, posY: "50%" },
-      { name: "Modern stone", src: "rooms/bathroom-modern.jpg", wallWidthCm: 600, cx: 57, bottomY: 44, posY: "50%" },
-      { name: "Deep green", src: "rooms/bathroom-deep-green.jpg", wallWidthCm: 350, cx: 72, bottomY: 38, posY: "50%" },
+      { name: "Clean white", src: "rooms/bathroom-white.webp", wallWidthCm: 420, cx: 37, bottomY: 50, posY: "50%" },
+      { name: "Modern stone", src: "rooms/bathroom-modern.webp", wallWidthCm: 600, cx: 57, bottomY: 44, posY: "50%" },
+      { name: "Deep green", src: "rooms/bathroom-deep-green.webp", wallWidthCm: 350, cx: 72, bottomY: 38, posY: "50%" },
     ],
   },
   {
     name: "Reading corner",
     rooms: [
-      { name: "Natural light", src: "rooms/hall2.jpg", wallWidthCm: 300, cx: 55, bottomY: 58, posY: "35%" },
-      { name: "Minimal chair", src: "rooms/reading-minimal.jpg", wallWidthCm: 245, cx: 38, bottomY: 55, posY: "50%" },
-      { name: "Soft gray", src: "rooms/reading-soft-gray.jpg", wallWidthCm: 340, cx: 40, bottomY: 55, posY: "50%" },
+      { name: "Natural light", src: "rooms/hall2.webp", wallWidthCm: 300, cx: 55, bottomY: 58, posY: "35%" },
+      { name: "Minimal chair", src: "rooms/reading-minimal.webp", wallWidthCm: 245, cx: 38, bottomY: 55, posY: "50%" },
+      { name: "Soft gray", src: "rooms/reading-soft-gray.webp", wallWidthCm: 340, cx: 40, bottomY: 55, posY: "50%" },
     ],
   },
 ];
@@ -621,8 +629,28 @@ const ROOM_GROUPS = [
 let currentArtwork = null;
 let currentRoomType = 0;
 let currentRoom = 0;
+let roomRenderToken = 0;
+const imagePreloads = new Map();
 
-function renderRoom() {
+function preloadImage(src) {
+  if (!src) return Promise.resolve(true);
+  if (imagePreloads.has(src)) return imagePreloads.get(src);
+  const promise = new Promise(resolve => {
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = async () => {
+      try { await img.decode(); } catch (error) { /* already loaded; safe to display */ }
+      resolve(true);
+    };
+    img.onerror = () => resolve(false);
+    img.src = src;
+  });
+  imagePreloads.set(src, promise);
+  return promise;
+}
+
+async function renderRoom() {
+  const token = ++roomRenderToken;
   const group = ROOM_GROUPS[currentRoomType];
   const room = group.rooms[currentRoom];
   const a = currentArtwork;
@@ -630,8 +658,18 @@ function renderRoom() {
   const heightPct = widthPct * (a.h / a.w) * STAGE_ASPECT;
   const topPct = Math.max(2.5, room.bottomY - heightPct);
   const stage = document.getElementById("room-stage");
+  stage.innerHTML = '<div class="room-loading" role="status">Loading room…</div>';
+  const [roomReady, artReady] = await Promise.all([
+    preloadImage(room.src),
+    preloadImage(a.room || a.image),
+  ]);
+  if (token !== roomRenderToken || a !== currentArtwork) return;
+  if (!roomReady) {
+    stage.innerHTML = '<div class="room-loading" role="status">Room image unavailable.</div>';
+    return;
+  }
   let roomArt = artSVG(a);
-  if (a.room) {
+  if (a.room && artReady) {
     const c = a.roomCrop || { l: 0, r: 0, t: 0, b: 0 };
     const cropW = 1 - c.l - c.r;
     const cropH = 1 - c.t - c.b;
@@ -642,7 +680,7 @@ function renderRoom() {
       max-width:none; max-height:none;">`;
   }
   stage.innerHTML = `
-    <img class="room-photo" src="${room.src}" alt="${room.name} ${group.name.toLowerCase()}" style="object-position: 50% ${room.posY}">
+    <img class="room-photo" src="${room.src}" alt="${room.name} ${group.name.toLowerCase()}" loading="eager" decoding="async" style="object-position: 50% ${room.posY}">
     <div class="room-painting" style="left:${room.cx}%; top:${topPct}%; width:${widthPct}%; aspect-ratio:${a.w}/${a.h}">
       ${roomArt}
     </div>
@@ -770,6 +808,13 @@ function checkout() {
 renderFilters();
 renderGrid();
 computeDots();
+window.addEventListener("load", () => {
+  const warmRoomImages = () => ROOM_GROUPS
+    .flatMap(group => group.rooms)
+    .forEach(room => preloadImage(room.src));
+  if ("requestIdleCallback" in window) requestIdleCallback(warmRoomImages, { timeout: 2000 });
+  else setTimeout(warmRoomImages, 500);
+}, { once: true });
 const openId = new URLSearchParams(location.search).get("open");
 if (openId) openModal(Number(openId));
 </script>
